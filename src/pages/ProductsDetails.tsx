@@ -34,12 +34,27 @@ export function ProductDetailsPage() {
       <Header />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         <div>
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
-            <img src={p.images?.[0]} alt={p.title} className="w-full h-full object-cover" />
+          <div className="rounded-2xl overflow-hidden bg-gray-100">
+            <img
+              src={p.images?.[0]}
+              alt={p.title}
+              className="w-full max-h-96 object-cover"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div className="mt-2 grid grid-cols-4 gap-2">
             {p.images?.slice(0, 4).map((src, i) => (
-              <img key={i} src={src} alt="" className="h-16 w-full object-cover rounded-xl" />
+              <img
+                key={i}
+                src={src}
+                alt=""
+                className="h-14 w-full object-cover rounded-xl"
+                loading="lazy"
+                decoding="async"
+                width={112}
+                height={56}
+              />
             ))}
           </div>
         </div>

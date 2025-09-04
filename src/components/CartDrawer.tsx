@@ -37,7 +37,15 @@ export function CartDrawer() {
             state.items.map((item) => (
               <div key={item.id} className="flex gap-3 items-center border rounded-xl p-2">
                 {item.image && (
-                  <img src={item.image} alt="" className="w-16 h-16 object-cover rounded-lg" />
+                  <img
+                    src={item.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={48}
+                    height={48}
+                    className="w-12 h-12 object-cover rounded-lg"
+                  />
                 )}
                 <div className="flex-1">
                   <div className="text-sm font-medium">{item.title}</div>

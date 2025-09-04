@@ -10,8 +10,16 @@ export function ProductCard({ p }: ProductCardProps) {
   const { dispatch, setOpen } = React.useContext(CartContext);
   return (
     <div className="border rounded-2xl overflow-hidden hover:shadow transition flex flex-col">
-      <Link to={`/product/${p.id}`} className="block aspect-[4/3] bg-gray-100 overflow-hidden">
-        <img src={p.images?.[0]} alt={p.title} className="w-full h-full object-cover" />
+      <Link to={`/product/${p.id}`} className="block bg-gray-100 overflow-hidden rounded-b-none">
+        <img
+          src={p.images?.[0]}
+          alt={p.title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-40 sm:h-44 md:h-48 object-cover"
+          width={384}
+          height={256}
+        />
       </Link>
       <div className="p-3 flex-1 flex flex-col">
         <Link to={`/product/${p.id}`} className="font-medium line-clamp-2">
